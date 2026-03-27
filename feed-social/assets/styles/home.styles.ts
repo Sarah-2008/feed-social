@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#eee",
+    backgroundColor: "#ffffe0",
     padding: 10,
   },
 
@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 10,
+    overflow: "hidden",
   },
 
   imagePost1: {
@@ -26,26 +27,26 @@ export const styles = StyleSheet.create({
   },
 
   imageUserIndex:{
-    width: 45,
-    height: 45,
-    borderRadius: 25
+    width: "100%",
+    height: "100%",
   },
 
   avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#ccc",
-    marginRight: 10,
+    width: 50,
+    height: 50,
+    borderRadius: 50,
+    backgroundColor: "#777",
+    overflow: "hidden",
   },
 
   username: {
     fontSize: 16,
     fontWeight: "bold",
+    padding: 10,
   },
 
   input: {
-    backgroundColor: "#ccc",
+    backgroundColor: "white",
     padding: 12,
     borderRadius: 5,
     marginBottom: 10,
@@ -65,7 +66,9 @@ export const styles = StyleSheet.create({
   },
 
   card: {
-    margin: 20,
+    width: 600,
+    height: 300,
+    margin: 10,
     backgroundColor: "#fff", 
     borderRadius: 15,
     overflow: "hidden",
@@ -73,6 +76,7 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+    alignSelf: "center"
   },
 
   imagePlaceholder: {
@@ -81,11 +85,20 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     marginBottom: 10,
   },
+
   cardFooter: {
     padding: 15,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#fff",
+  },
+
+  likeButton:{
+    width: 80,
+    height: 40,
+    borderRadius: 15,
+    justifyContent: "center", 
+    alignItems: "center",
   },
 
   textContainer: {
@@ -95,22 +108,13 @@ export const styles = StyleSheet.create({
 
   textLine: {
     height: 10,
-    backgroundColor: "#999",
     width: "80%",
     marginBottom: 5,
   },
 
   smallLine: {
     height: 10,
-    backgroundColor: "#eee",
     borderRadius: 5,
     width: '40%',
   },
-
-  likeButton: {
-    width: 60,
-    height: 25,
-    backgroundColor: "#aaa",
-    borderRadius: 20,
-  },
-});
+  },);

@@ -1,58 +1,56 @@
-import { View, Text, StyleSheet } from 'react-native'
 import React from 'react'
-import Header from "@/components/header";
-import { Ionicons } from '@expo/vector-icons';
-import useTheme from "@/hooks/useTheme";
-import { createHomeStyles } from "@/assets/styles/home.styles";
+import { View, Text, TextInput, Image, ScrollView } from "react-native";
+import { styles } from "@/assets/styles/home.styles";
 
-export default function user() {
-    const { colors } = useTheme();
-    const homeStyles = createHomeStyles(colors);
-
+export default function Feed() {
   return (
-    <View style={styles.container}>
-      <View style={styles.main}>
+    <ScrollView style={styles.container}>
+      
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.avatar}>
+            <Image source={{ uri: "https://i.pinimg.com/736x/0c/7e/3c/0c7e3c47cf896c3975be1fbe73455cf1.jpg" }} style={styles.imageUserIndex}></Image>
+        </View>
+        <Text style={styles.username}>User</Text>
+         
+      </View>
 
-        {/* ICONE */}
-        <View> 
-         <Ionicons style={styles.container} name='person' size={100} color={"#ffffff"}/>
+      {/* Input */}
+      <TextInput
+        placeholder="No que está pensando?"
+        style={styles.input}
+        placeholderTextColor="#999"
+      />
+
+      {/* Botões */}
+      <View style={styles.actions}>
+        <View style={styles.button} />
+        <View style={styles.button} />
+        <View style={styles.button} />
+        <View style={styles.button} />
+      </View>
+
+      {/* Card do post */}
+      <View style={styles.card}>
+        <View style={styles.imagePlaceholder}>
+          <Image source={{uri : "https://i.pinimg.com/1200x/0f/02/37/0f02375fc57793e81b60c136c907fd35.jpg"}} style={styles.imagePost1} resizeMode='cover'></Image>
         </View>
 
-        {/* Texto */}
-        <Text style={styles.Text}>Usuário</Text>
+        <View style={styles.cardFooter}>
+          <View style={styles.avatar} />
 
-        {/* Senha */}
-        <label style={homeStyles.title} htmlFor="senha">Digite sua senha: </label>
-        <input style={homeStyles.input} required id="senha" placeholder="Ex: 1234"  type="password" />
-        
+          <View style={styles.textContainer}>
+            <View style={styles.textLine} />
+            <View style={styles.smallLine} />
+          </View>
+
+          <View style={styles.likeButton} />
+        </View>
       </View>
-    </View>
+
+      {/* Outro card */}
+      <View style={[styles.card, { height: 200 }]} />
+      
+    </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    textAlign: "center",
-    color: "#ffffff"
-  }, 
-  main: {
-    width: '50%',
-    height: '50%',
-    shadowColor: '#ffffff',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.1,
-    borderRadius: 15,
-    padding: 80,
-    backgroundColor: '#2b3b80'
-  },
-  Text: {
-    textAlign: "center",
-    padding: 50,
-    fontSize: 35,
-    color: "#ffffff"
-  },
-
-})
